@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Groww Art Gallery - Our History</title>
+  <link rel="icon" type="image/jpeg" href="image\growwpark_logo.jpg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1C1C1C',
+            coral: '#FF6B6B'
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    [dir="rtl"] { direction: rtl; }
+    * { transition: background-color 0.3s ease, color 0.3s ease; }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #FFFFFF; }
+    .dark ::-webkit-scrollbar-track { background: #1C1C1C; }
+    ::-webkit-scrollbar-thumb { background: #FF6B6B; border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: #1C1C1C; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up { animation: fadeInUp 0.8s ease-out; }
+
+    /* Mobile Menu Fix */
+    @media (max-width: 1279px) { #mobileMenu { max-height: 80vh; overflow-y: auto; } }
+
+    /* Navbar & Footer Solid Brand Line */
+    /* UPDATED: Removed hardcoded background color here */
+    .navbar-footer-solid {
+      position: relative;
+    }
+    .navbar-footer-solid::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0; height: 2px;
+      background: #FF6B6B;
+    }
+    .break-word { word-break: break-word; overflow-wrap: break-word; }
+
+    /* RTL FIXES */
+    [dir="rtl"] .group:hover .home-dropdown { left: auto; right: 0; }
+    [dir="rtl"] .group:hover .dashboard-dropdown { left: 0; right: auto; }
+    [dir="rtl"] [data-feather="chevron-right"], [dir="rtl"] [data-feather="arrow-right"] { transform: scaleX(-1); }
+    [dir="rtl"] .footer-link-hover { margin-right: -1rem; margin-left: 0; }
+    [dir="rtl"] .group:hover .footer-link-hover { margin-right: 0; margin-left: 0; }
+    [dir="ltr"] .footer-link-hover { margin-left: -1rem; margin-right: 0; }
+    [dir="ltr"] .group:hover .footer-link-hover { margin-left: 0; margin-right: 0; }
+    [dir="rtl"] #mobileHomeMenu, [dir="rtl"] #mobileDashboardMenu { margin-right: 1rem; margin-left: 0; }
+    [dir="ltr"] #mobileHomeMenu, [dir="ltr"] #mobileDashboardMenu { margin-left: 1rem; margin-right: 0; }
+    
+    /* Timeline Mobile Fixes */
+    @media (max-width: 767px) {
+      .timeline-img-mobile { margin-top: 1.5rem; }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 text-charcoal dark:text-gray-200 font-sans">
+
+  <nav class="navbar-footer-solid shadow-lg fixed w-full top-0 z-50 bg-white dark:bg-[#1C1C1C]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 xl:h-20">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div>
+            <div class="text-charcoal dark:text-white text-2xl font-serif font-bold tracking-wider">Groww</div>
+            <div class="text-sm font-semibold -mt-1 tracking-[0.2em] text-coral">ART GALLERY</div>
+          </div>
+        </div>
+        <div class="hidden xl:flex items-center gap-6">
+          <div class="relative group">
+            <button class="flex items-center gap-1 text-gray-600 dark:text-gray-300 hover:text-coral font-medium transition-colors">
+              <span>Home</span>
+              <i data-feather="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div class="home-dropdown absolute top-full mt-2 w-48 bg-white dark:bg-charcoal rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ltr:left-0 rtl:right-0">
+              <a href="index.html" class="block px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-coral hover:text-white rounded-t-lg transition-colors">Home Page 1</a>
+              <a href="home-2.html" class="block px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-coral hover:text-white rounded-b-lg transition-colors">Home Page 2</a>
+            </div>
+          </div>
+          <a href="about.html" class="text-gray-600 dark:text-gray-300 hover:text-coral font-medium transition-colors">About</a>
+          <a href="art-gallery.html" class="text-gray-600 dark:text-gray-300 hover:text-coral font-medium transition-colors">Art Gallery</a>
+          <a href="our-history.html" class="font-semibold text-coral">Our History</a>
+          <a href="membership.html" class="text-gray-600 dark:text-gray-300 hover:text-coral font-medium transition-colors">Membership</a>
+          <a href="faq.html" class="text-gray-600 dark:text-gray-300 hover:text-coral font-medium transition-colors">FAQ</a>
+          <a href="contact.html" class="text-gray-600 dark:text-gray-300 hover:text-coral font-medium transition-colors">Contact</a>
+          <div class="relative group">
+            <button class="flex items-center gap-1 text-gray-600 dark:text-gray-300 hover:text-coral font-medium transition-colors">
+              <span>Dashboard</span>
+              <i data-feather="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div class="dashboard-dropdown absolute top-full mt-2 w-52 bg-white dark:bg-charcoal rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ltr:right-0 rtl:left-0">
+              <a href="admin-dashboard.html" class="block px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-coral rounded-t-lg transition-colors">Admin Dashboard</a>
+              <a href="user-dashboard.html" class="block px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-coral rounded-b-lg transition-colors">User Dashboard</a>
+            </div>
+          </div>
+          <a href="login.html" class="px-6 py-2.5 text-white rounded-lg hover:opacity-90 font-semibold shadow-lg bg-coral hover:-translate-y-0.5 transition-transform">Sign In</a>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button class="dark-mode-toggle hidden xl:block p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700">
+            <i data-feather="moon" class="w-5 h-5 text-charcoal dark:text-gray-400 dark:hidden"></i>
+            <i data-feather="sun" class="w-5 h-5 text-gray-400 hidden dark:block"></i>
+          </button>
+          <button class="rtl-toggle hidden xl:block px-2 sm:px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs sm:text-sm font-semibold text-charcoal dark:text-gray-300">
+            <span class="rtl-label">LTR</span>
+          </button>
+          <button id="mobileMenuBtn" class="xl:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700">
+            <i data-feather="menu" class="w-6 h-6 text-charcoal dark:text-gray-300"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden xl:hidden bg-white dark:bg-charcoal border-t border-gray-200 dark:border-gray-800">
+      <div class="px-4 py-4 space-y-3">
+        <div>
+          <button id="mobileHomeDropdown" class="w-full flex items-center justify-between px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-charcoal dark:text-gray-300 font-medium">
+            <span>Home</span>
+            <i data-feather="chevron-down" class="w-5 h-5 transition-transform" id="mobileHomeIcon"></i>
+          </button>
+          <div id="mobileHomeMenu" class="hidden mt-2 space-y-2">
+            <a href="index.html" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400">Home Page 1</a>
+            <a href="home-2.html" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400">Home Page 2</a>
+          </div>
+        </div>
+        <a href="about.html" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-charcoal dark:text-gray-300">About</a>
+        <a href="art-gallery.html" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-charcoal dark:text-gray-300">Art Gallery</a>
+        <a href="our-history.html" class="block px-4 py-2 rounded-lg font-semibold bg-coral/10 text-coral">Our History</a>
+        <a href="membership.html" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-charcoal dark:text-gray-300">Membership</a>
+        <a href="faq.html" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-charcoal dark:text-gray-300">FAQ</a>
+        <a href="contact.html" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-charcoal dark:text-gray-300">Contact</a>
+        <div>
+          <button id="mobileDashboardDropdown" class="w-full flex items-center justify-between px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-charcoal dark:text-gray-300 font-medium">
+            <span>Dashboard</span>
+            <i data-feather="chevron-down" class="w-5 h-5 transition-transform" id="mobileDashboardIcon"></i>
+          </button>
+          <div id="mobileDashboardMenu" class="hidden mt-2 space-y-2">
+            <a href="admin-dashboard.html" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-coral">Admin Dashboard</a>
+            <a href="user-dashboard.html" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-coral">User Dashboard</a>
+          </div>
+        </div>
+        <a href="login.html" class="block px-4 py-2 rounded-lg text-white text-center font-semibold bg-coral mt-4">Sign In</a>
+        <div class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-2">
+          <div class="flex items-center justify-between px-2">
+            <span class="text-gray-500 dark:text-gray-400 text-sm font-medium">Settings</span>
+            <div class="flex items-center gap-3">
+              <button class="dark-mode-toggle p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700">
+                <i data-feather="moon" class="w-5 h-5 text-charcoal dark:text-gray-400 dark:hidden"></i>
+                <i data-feather="sun" class="w-5 h-5 text-gray-400 hidden dark:block"></i>
+              </button>
+              <button class="rtl-toggle px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-semibold text-charcoal dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+                <span class="rtl-label">LTR</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-black border-b border-gray-800">
+    <div class="absolute inset-0 z-0">
+      <img src="image/23782351913_0aed2b997e_k.jpg" alt="Gallery History" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-black/60"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up mt-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6 border border-coral text-coral font-semibold text-sm tracking-widest uppercase bg-black/40 backdrop-blur-md shadow-lg">
+        <i data-feather="clock" class="w-4 h-4"></i>
+        <span class="text-white drop-shadow-md">Our Legacy</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-serif font-bold mb-6 text-white leading-tight drop-shadow-[0_4px_6px_rgba(0,0,0,0.8)]">
+        A Journey Through <br><span class="text-coral italic drop-shadow-[0_4px_6px_rgba(0,0,0,0.8)]">Time & Canvas</span>
+      </h1>
+      <p class="text-lg md:text-xl text-white max-w-2xl mx-auto font-medium leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+        From a small underground collective to a globally recognized sanctuary for fine art. Discover the moments that shaped the Groww Art Gallery.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-gray-50 dark:bg-gray-900 overflow-hidden relative">
+    
+    <div class="absolute top-40 -left-40 w-96 h-96 bg-charcoal/10 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute bottom-40 -right-40 w-96 h-96 bg-coral/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-charcoal via-coral to-transparent transform md:-translate-x-1/2 rounded-full opacity-50"></div>
+
+      <div class="relative flex flex-col md:flex-row items-center mb-16 md:mb-24 group">
+        <div class="absolute left-6 md:left-1/2 w-6 h-6 rounded-full bg-charcoal dark:bg-white border-4 border-coral transform -translate-x-1/2 z-10 group-hover:scale-125 transition-transform duration-300 shadow-[0_0_15px_rgba(255,107,107,0.5)]"></div>
+        
+        <div class="ml-12 md:ml-0 md:w-1/2 md:pr-16 text-left md:text-right">
+          <h3 class="text-4xl font-serif font-bold text-charcoal dark:text-white mb-2 group-hover:text-coral transition-colors">2010</h3>
+          <h4 class="text-xl font-bold text-coral mb-4">The Underground Collective</h4>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Groww Art Gallery began as a rebellious passion project in an abandoned textile warehouse. A small group of visionary artists gathered to display works that mainstream galleries refused to show. Word of mouth quickly turned our pop-up shows into cultural events.
+          </p>
+          <img src="image/New-Shop-3-6.jpg" alt="2010 History" class="timeline-img-mobile rounded-xl shadow-lg w-full h-48 md:h-64 object-cover md:hidden">
+        </div>
+
+        <div class="hidden md:block md:w-1/2 md:pl-16 transform group-hover:-translate-y-2 transition-transform duration-500">
+          <img src="image/New-Shop-3-6.jpg" alt="2010 History" class="rounded-xl shadow-xl w-full h-64 object-cover">
+        </div>
+      </div>
+
+      <div class="relative flex flex-col md:flex-row items-center mb-16 md:mb-24 group">
+        <div class="absolute left-6 md:left-1/2 w-6 h-6 rounded-full bg-charcoal dark:bg-white border-4 border-coral transform -translate-x-1/2 z-10 group-hover:scale-125 transition-transform duration-300 shadow-[0_0_15px_rgba(255,107,107,0.5)]"></div>
+        
+        <div class="hidden md:block md:w-1/2 md:pr-16 transform group-hover:-translate-y-2 transition-transform duration-500">
+          <img src="image/main-blog-list-img-3.jpg" alt="2014 History" class="rounded-xl shadow-xl w-full h-64 object-cover">
+        </div>
+
+        <div class="ml-12 md:ml-0 md:w-1/2 md:pl-16 text-left">
+          <h3 class="text-4xl font-serif font-bold text-charcoal dark:text-white mb-2 group-hover:text-coral transition-colors">2014</h3>
+          <h4 class="text-xl font-bold text-coral mb-4">First International Exhibition</h4>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            After gaining a massive local following, we curated our first international show, bringing abstract expressionists from Europe to America. This marked our transition from an underground movement to an established voice in the fine art community.
+          </p>
+          <img src="image/main-blog-list-img-3.jpg" alt="2014 History" class="timeline-img-mobile rounded-xl shadow-lg w-full h-48 md:h-64 object-cover md:hidden">
+        </div>
+      </div>
+
+      <div class="relative flex flex-col md:flex-row items-center mb-16 md:mb-24 group">
+        <div class="absolute left-6 md:left-1/2 w-6 h-6 rounded-full bg-charcoal dark:bg-white border-4 border-coral transform -translate-x-1/2 z-10 group-hover:scale-125 transition-transform duration-300 shadow-[0_0_15px_rgba(255,107,107,0.5)]"></div>
+        
+        <div class="ml-12 md:ml-0 md:w-1/2 md:pr-16 text-left md:text-right">
+          <h3 class="text-4xl font-serif font-bold text-charcoal dark:text-white mb-2 group-hover:text-coral transition-colors">2019</h3>
+          <h4 class="text-xl font-bold text-coral mb-4">The New Architecture</h4>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            We moved into our current flagship location in the Arts District. Designed by award-winning architects, the new space was engineered to manipulate natural light, providing the perfect environment for both viewing and preserving delicate masterpieces.
+          </p>
+          <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?q=80&w=2080&auto=format&fit=crop" alt="2019 History" class="timeline-img-mobile rounded-xl shadow-lg w-full h-48 md:h-64 object-cover md:hidden">
+        </div>
+
+        <div class="hidden md:block md:w-1/2 md:pl-16 transform group-hover:-translate-y-2 transition-transform duration-500">
+          <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?q=80&w=2080&auto=format&fit=crop" alt="2019 History" class="rounded-xl shadow-xl w-full h-64 object-cover">
+        </div>
+      </div>
+
+      <div class="relative flex flex-col md:flex-row items-center mb-16 group">
+        <div class="absolute left-6 md:left-1/2 w-6 h-6 rounded-full bg-charcoal dark:bg-white border-4 border-coral transform -translate-x-1/2 z-10 group-hover:scale-125 transition-transform duration-300 shadow-[0_0_15px_rgba(255,107,107,0.5)]"></div>
+        
+        <div class="hidden md:block md:w-1/2 md:pr-16 transform group-hover:-translate-y-2 transition-transform duration-500">
+          <img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?q=80&w=1966&auto=format&fit=crop" alt="2026 History" class="rounded-xl shadow-xl w-full h-64 object-cover">
+        </div>
+
+        <div class="ml-12 md:ml-0 md:w-1/2 md:pl-16 text-left">
+          <h3 class="text-4xl font-serif font-bold text-charcoal dark:text-white mb-2 group-hover:text-coral transition-colors">2026</h3>
+          <h4 class="text-xl font-bold text-coral mb-4">The Digital Frontier</h4>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Recognizing the shifting landscape of art collection, we launched our comprehensive digital portal. This allows collectors worldwide to view, reserve, and purchase exclusive artworks remotely, while maintaining the personalized, high-end experience we are known for.
+          </p>
+          <img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?q=80&w=1966&auto=format&fit=crop" alt="2026 History" class="timeline-img-mobile rounded-xl shadow-lg w-full h-48 md:h-64 object-cover md:hidden">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-20 bg-charcoal text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/20">
+        
+        <div class="p-4 transform hover:scale-105 transition-transform duration-300">
+          <div class="text-4xl md:text-5xl font-serif font-bold mb-2 text-coral">15+</div>
+          <div class="text-xs sm:text-sm uppercase tracking-widest font-semibold opacity-90">Years of Legacy</div>
+        </div>
+        
+        <div class="p-4 transform hover:scale-105 transition-transform duration-300 border-none md:border-solid">
+          <div class="text-4xl md:text-5xl font-serif font-bold mb-2 text-coral">200+</div>
+          <div class="text-xs sm:text-sm uppercase tracking-widest font-semibold opacity-90">Global Exhibitions</div>
+        </div>
+        
+        <div class="p-4 transform hover:scale-105 transition-transform duration-300 pt-8 md:pt-4 border-none md:border-solid">
+          <div class="text-4xl md:text-5xl font-serif font-bold mb-2 text-coral">500+</div>
+          <div class="text-xs sm:text-sm uppercase tracking-widest font-semibold opacity-90">Artists Hosted</div>
+        </div>
+        
+        <div class="p-4 transform hover:scale-105 transition-transform duration-300 pt-8 md:pt-4 border-none md:border-solid">
+          <div class="text-4xl md:text-5xl font-serif font-bold mb-2 text-coral">1M+</div>
+          <div class="text-xs sm:text-sm uppercase tracking-widest font-semibold opacity-90">Gallery Visitors</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+        <h2 class="text-3xl md:text-4xl font-serif font-bold text-charcoal dark:text-white mb-6">
+          From The <span class="text-coral">Archives</span>
+        </h2>
+        <p class="text-gray-600 dark:text-gray-400">
+          A visual walk down memory lane. Glimpses of our earliest shows, behind-the-scenes moments, and historic gallery milestones.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+        <div class="relative h-48 md:h-72 rounded-xl overflow-hidden group cursor-pointer shadow-md">
+          <img src="image/show-slider-img-4.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110" alt="Archive 1">
+          <div class="absolute inset-0 bg-charcoal/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span class="text-white font-bold tracking-wider uppercase text-sm border-2 border-white px-4 py-2 rounded-md backdrop-blur-sm">2011 Showcase</span>
+          </div>
+        </div>
+        
+        <div class="relative h-48 md:h-72 rounded-xl overflow-hidden group cursor-pointer shadow-md">
+          <img src="image/show-img-12.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110" alt="Archive 2">
+          <div class="absolute inset-0 bg-charcoal/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span class="text-white font-bold tracking-wider uppercase text-sm border-2 border-white px-4 py-2 rounded-md backdrop-blur-sm">First Studio</span>
+          </div>
+        </div>
+        
+        <div class="relative h-48 md:h-72 rounded-xl overflow-hidden group cursor-pointer shadow-md col-span-2 md:col-span-1">
+          <img src="image/q_20181223151735.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110" alt="Archive 3">
+          <div class="absolute inset-0 bg-charcoal/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span class="text-white font-bold tracking-wider uppercase text-sm border-2 border-white px-4 py-2 rounded-md backdrop-blur-sm">Curation Process</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-gray-50 dark:bg-charcoal border-t border-gray-200 dark:border-gray-800 text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-serif font-bold text-charcoal dark:text-white mb-6">
+        Be Part of <span class="text-coral italic">Our Future</span>
+      </h2>
+      <p class="text-gray-600 dark:text-gray-400 text-lg mb-10 leading-relaxed">
+        Our history is written by the artists we discover and the community that supports them. Join us as a member today and help shape the next chapter of contemporary art.
+      </p>
+      <a href="membership.html" class="inline-flex justify-center items-center px-10 py-4 bg-coral text-white font-bold rounded-xl shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
+        Become a Member
+      </a>
+    </div>
+  </section>
+
+  <footer class="navbar-footer-solid text-white relative overflow-hidden bg-[#1C1C1C]">
+    
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <div class="absolute top-20 ltr:left-10 rtl:right-10 w-72 h-72 rounded-full bg-coral blur-[100px]"></div>
+      <div class="absolute bottom-20 ltr:right-10 rtl:left-10 w-96 h-96 rounded-full bg-coral blur-[120px]"></div>
+    </div>
+
+    <div class="relative z-10">
+
+      <div class="border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 md:py-16">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div>
+              <h3 class="text-2xl sm:text-3xl md:text-4xl font-serif font-bold mb-3 sm:mb-4">
+                <span class="text-white">Stay Updated with</span>
+                <span class="text-coral"> Gallery News</span>
+              </h3>
+              <p class="text-gray-400 text-sm sm:text-base md:text-lg">
+                Subscribe to our newsletter for exclusive previews, exhibition invites, and artist interviews.
+              </p>
+            </div>
+            <div>
+              <form class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <input type="email" placeholder="Enter your email address" class="flex-1 px-4 sm:px-5 md:px-6 py-3 sm:py-3.5 md:py-4 rounded-xl bg-gray-800 border border-gray-700 focus:border-coral focus:outline-none text-white placeholder-gray-500 text-sm sm:text-base"/>
+                <button type="submit" class="px-6 sm:px-7 md:px-8 py-3 sm:py-3.5 md:py-4 rounded-xl font-bold text-white shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all text-sm sm:text-base whitespace-nowrap bg-coral hover:bg-[#ff5252]">
+                  Subscribe Now
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 md:py-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 md:gap-12 mb-12 sm:mb-14 md:mb-16">
+
+          <div class="sm:col-span-2 lg:col-span-1">
+            <a href="index.html" class="flex items-center gap-3 mb-5 sm:mb-6">
+              <div>
+                <div class="text-white text-2xl font-serif font-bold tracking-wider">Groww</div>
+                <div class="text-sm font-semibold -mt-1 tracking-[0.2em] text-coral">ART GALLERY</div>
+              </div>
+            </a>
+            <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6 sm:mb-7">
+              A premier destination for contemporary and classical fine art. Exploring creativity, preserving history, and building a community of art lovers since 2010.
+            </p>
+            <div class="flex gap-3 sm:gap-4">
+              <a href="#" class="group w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center bg-gray-800 hover:bg-coral transition-all duration-300 transform hover:-translate-y-1">
+                <i data-feather="facebook" class="w-5 h-5 sm:w-5 sm:h-5 text-gray-400 group-hover:text-white transition-colors"></i>
+              </a>
+              <a href="#" class="group w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center bg-gray-800 hover:bg-coral transition-all duration-300 transform hover:-translate-y-1">
+                <i data-feather="twitter" class="w-5 h-5 sm:w-5 sm:h-5 text-gray-400 group-hover:text-white transition-colors"></i>
+              </a>
+              <a href="#" class="group w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center bg-gray-800 hover:bg-coral transition-all duration-300 transform hover:-translate-y-1">
+                <i data-feather="instagram" class="w-5 h-5 sm:w-5 sm:h-5 text-gray-400 group-hover:text-white transition-colors"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-white text-lg sm:text-xl font-serif font-bold mb-5 sm:mb-6 relative inline-block">
+              Quick Links
+            </h3>
+            <ul class="space-y-3 sm:space-y-4 text-sm sm:text-base">
+              <li><a href="index.html" class="text-gray-400 hover:text-coral transition-colors flex items-center gap-2 group"><i data-feather="chevron-right" class="w-4 h-4 footer-link-hover opacity-0 group-hover:opacity-100 transition-all text-coral"></i>Home</a></li>
+              <li><a href="about.html" class="text-gray-400 hover:text-coral transition-colors flex items-center gap-2 group"><i data-feather="chevron-right" class="w-4 h-4 footer-link-hover opacity-0 group-hover:opacity-100 transition-all text-coral"></i>About</a></li>
+              <li><a href="our-history.html" class="text-gray-400 hover:text-coral transition-colors flex items-center gap-2 group"><i data-feather="chevron-right" class="w-4 h-4 footer-link-hover opacity-0 group-hover:opacity-100 transition-all text-coral"></i>Our History</a></li>
+              <li><a href="faq.html" class="text-gray-400 hover:text-coral transition-colors flex items-center gap-2 group"><i data-feather="chevron-right" class="w-4 h-4 footer-link-hover opacity-0 group-hover:opacity-100 transition-all text-coral"></i>FAQ</a></li>
+              <li><a href="contact.html" class="text-gray-400 hover:text-coral transition-colors flex items-center gap-2 group"><i data-feather="chevron-right" class="w-4 h-4 footer-link-hover opacity-0 group-hover:opacity-100 transition-all text-coral"></i>Contact Support</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-white text-lg sm:text-xl font-serif font-bold mb-5 sm:mb-6 relative inline-block">
+              Gallery & Portals
+            </h3>
+            <ul class="space-y-3 sm:space-y-4 text-sm sm:text-base">
+              <li><a href="art-gallery.html" class="text-gray-400 hover:text-coral transition-colors flex items-center gap-2 group"><i data-feather="chevron-right" class="w-4 h-4 footer-link-hover opacity-0 group-hover:opacity-100 transition-all text-coral"></i>Current Exhibitions</a></li>
+              <li><a href="membership.html" class="text-gray-400 hover:text-coral transition-colors flex items-center gap-2 group"><i data-feather="chevron-right" class="w-4 h-4 footer-link-hover opacity-0 group-hover:opacity-100 transition-all text-coral"></i>Membership Benefits</a></li>
+              <li><a href="login.html" class="text-gray-400 hover:text-coral transition-colors flex items-center gap-2 group"><i data-feather="chevron-right" class="w-4 h-4 footer-link-hover opacity-0 group-hover:opacity-100 transition-all text-coral"></i>Member Login</a></li>
+              <li><a href="user-dashboard.html" class="text-gray-400 hover:text-coral transition-colors flex items-center gap-2 group"><i data-feather="chevron-right" class="w-4 h-4 footer-link-hover opacity-0 group-hover:opacity-100 transition-all text-coral"></i>User Dashboard</a></li>
+              <li><a href="admin-dashboard.html" class="text-gray-400 hover:text-coral transition-colors flex items-center gap-2 group"><i data-feather="chevron-right" class="w-4 h-4 footer-link-hover opacity-0 group-hover:opacity-100 transition-all text-coral"></i>Admin Dashboard</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-white text-lg sm:text-xl font-serif font-bold mb-5 sm:mb-6 relative inline-block">
+              Visit Us
+            </h3>
+            <ul class="space-y-4 sm:space-y-5 text-sm sm:text-base">
+              <li class="flex items-start gap-3 sm:gap-4 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-gray-800 group-hover:bg-coral transition-colors" >
+                  <i data-feather="map-pin" class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors"></i>
+                </div>
+                <span class="text-gray-400 leading-relaxed mt-1">Kala Ghoda Art Precinct,<br>Fort, Mumbai 400001</span>
+              </li>
+              <li class="flex items-start gap-3 sm:gap-4 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-gray-800 group-hover:bg-coral transition-colors">
+                  <i data-feather="clock" class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors"></i>
+                </div>
+                <span class="text-gray-400 leading-relaxed mt-1">Mon - Sat: 10AM - 8PM<br>Sun: Closed</span>
+              </li>
+              <li class="flex items-start gap-3 sm:gap-4 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-gray-800 group-hover:bg-coral transition-colors">
+                  <i data-feather="mail" class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors"></i>
+                </div>
+                <div class="mt-1">
+                  <a href="mailto:curator@growwartgallery.com" class="text-gray-400 hover:text-coral transition-colors break-word block">curator@growwartgallery.com</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="pt-8 sm:pt-10 border-t border-gray-800">
+          <div class="flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6">
+            <p class="text-gray-400 text-xs sm:text-sm text-center md:text-left">
+              © 2026 <span class="text-white font-semibold">Groww Art Gallery</span>. All rights reserved. Made with <span class="text-coral">❤</span> for Art
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-8 text-xs sm:text-sm">
+              <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+              <span class="text-gray-700">|</span>
+              <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+              <span class="text-gray-700">|</span>
+              <a href="contact.html" class="text-gray-400 hover:text-white transition-colors">Support</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    feather.replace();
+
+    const darkModeToggles = document.querySelectorAll('.dark-mode-toggle');
+    const rtlToggles = document.querySelectorAll('.rtl-toggle');
+    const rtlLabels = document.querySelectorAll('.rtl-label');
+    const html = document.documentElement;
+
+    const savedTheme = localStorage.getItem('art-theme') || 'light';
+    if (savedTheme === 'dark') { html.classList.add('dark'); }
+
+    darkModeToggles.forEach(btn => {
+      btn.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        const newTheme = html.classList.contains('dark') ? 'dark' : 'light';
+        localStorage.setItem('art-theme', newTheme);
+        feather.replace(); 
+      });
+    });
+
+    const savedDir = localStorage.getItem('art-dir') || 'ltr';
+    html.setAttribute('dir', savedDir);
+    
+    const updateRTLLabels = (dir) => { rtlLabels.forEach(label => label.textContent = dir.toUpperCase()); };
+    updateRTLLabels(savedDir);
+
+    rtlToggles.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const currentDir = html.getAttribute('dir');
+        const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+        html.setAttribute('dir', newDir);
+        updateRTLLabels(newDir);
+        localStorage.setItem('art-dir', newDir);
+        feather.replace();
+      });
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      feather.replace();
+    });
+
+    function setupMobileDropdown(dropdownId, menuId, iconId) {
+      const dropdownBtn = document.getElementById(dropdownId);
+      const menu = document.getElementById(menuId);
+      const icon = document.getElementById(iconId);
+
+      if(dropdownBtn && menu && icon) {
+        dropdownBtn.addEventListener('click', () => {
+          menu.classList.toggle('hidden');
+          icon.style.transform = menu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+          feather.replace();
+        });
+      }
+    }
+
+    setupMobileDropdown('mobileHomeDropdown', 'mobileHomeMenu', 'mobileHomeIcon');
+    setupMobileDropdown('mobileDashboardDropdown', 'mobileDashboardMenu', 'mobileDashboardIcon');
+
+    window.addEventListener('load', () => { feather.replace(); });
+  </script>
+
+</body>
+</html>

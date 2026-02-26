@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for Groww Art Gallery - Create your account today.">
+  <title>Register - Groww Art Gallery</title>
+   <link rel="icon" type="image/jpeg" href="image\growwpark_logo.jpg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1C1C1C',
+            coral: '#FF6B6B',
+            lightgray: '#F1F1F1',
+            teal: '#2EC4B6'
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    [dir="rtl"] { direction: rtl; }
+    * { transition: background-color 0.3s ease, border-color 0.3s ease; }
+    
+    .navbar-footer-gradient {
+      position: relative;
+    }
+    .navbar-footer-gradient::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #FF6B6B, #2EC4B6, transparent);
+    }
+
+    ::-webkit-scrollbar { display: none; }
+    * { -ms-overflow-style: none; scrollbar-width: none; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .form-container {
+      min-height: 100vh;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .form-content {
+      width: 100%;
+      max-height: 100%;
+      overflow-y: auto;
+      padding: 1rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .form-content { padding: 0.5rem 0; }
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: #2EC4B6;
+      box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.2);
+    }
+  </style>
+</head>
+
+<body class="bg-lightgray dark:bg-gray-900 text-charcoal dark:text-gray-200 font-sans">
+
+  <div class="navbar-footer-gradient shadow-md fixed top-0 left-0 right-0 z-50 bg-white dark:bg-[#1C1C1C]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-2 sm:gap-3">
+          <div>
+            <div class="text-charcoal dark:text-white text-2xl font-serif font-bold tracking-wider">Groww</div>
+            <div class="text-xs font-semibold -mt-1 tracking-[0.2em] text-coral">ART GALLERY</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-3">
+          <button id="darkModeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-charcoal dark:text-gray-300 transition-colors">
+            <i data-feather="moon" class="w-5 h-5 text-charcoal dark:text-gray-400 dark:hidden"></i>
+            <i data-feather="sun" class="w-5 h-5 text-gray-400 hidden dark:block"></i>
+          </button>
+          <button id="rtlToggle" class="px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-semibold text-charcoal dark:text-gray-300 transition-colors">
+            <span id="rtlLabel">LTR</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-container px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+    <div class="form-content max-w-6xl mx-auto">
+      
+      <div class="flex justify-center items-center">
+
+        <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl border border-gray-200 dark:border-gray-700 p-8 relative overflow-hidden max-w-md mx-auto w-full">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-coral/5 rounded-full blur-2xl pointer-events-none"></div>
+
+          <div id="registerForm" class="relative z-10 animate-fade-in-up">
+            <div class="text-center mb-8">
+              <h2 class="text-3xl sm:text-4xl font-serif font-bold mb-4 text-charcoal dark:text-white">
+                Become a <span class="text-coral">Member</span>
+              </h2>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Join our community of art lovers and collectors</p>
+            </div>
+
+            <form class="space-y-6">
+              
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500 dark:text-gray-400">First Name</label>
+                <input type="text" required class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-charcoal dark:text-white placeholder-gray-400 transition-colors" placeholder="John">
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500 dark:text-gray-400">Last Name</label>
+                <input type="text" required class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-charcoal dark:text-white placeholder-gray-400 transition-colors" placeholder="Doe">
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500 dark:text-gray-400">Email Address</label>
+                <div class="relative">
+                  <input type="email" required class="w-full pl-10 pr-4 py-3 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-charcoal dark:text-white placeholder-gray-400 transition-colors" placeholder="your@email.com">
+                  <i data-feather="mail" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500 dark:text-gray-400">Password</label>
+                <div class="relative">
+                  <input type="password" id="registerPassword" required class="w-full pl-10 pr-10 py-3 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-charcoal dark:text-white placeholder-gray-400 transition-colors" placeholder="Create pass">
+                  <i data-feather="lock" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                  <button type="button" onclick="togglePassword('registerPassword')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-teal transition-colors">
+                    <i data-feather="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <label class="flex items-start gap-3 cursor-pointer pt-2">
+                <input type="checkbox" required class="w-4 h-4 rounded mt-0.5 border-gray-300 text-teal focus:ring-teal transition-colors" style="accent-color: #2EC4B6;">
+                <span class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
+                  I agree to the <a href="#" class="font-bold text-teal hover:text-coral transition-colors">Terms</a> and <a href="#" class="font-bold text-teal hover:text-coral transition-colors">Privacy Policy</a>
+                </span>
+              </label>
+
+              <button type="submit" class="w-full py-3 text-white bg-coral hover:bg-[#ff5252] rounded-lg font-bold text-base shadow-md hover:-translate-y-0.5 transition-all mt-4">
+                Create Member Account
+              </button>
+              
+              <p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
+                Already have an account? <a href="login.html" class="font-bold text-coral hover:underline">Sign In</a>
+              </p>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    feather.replace();
+
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem('art-theme') || 'light';
+    html.classList.toggle('dark', savedTheme === 'dark');
+
+    darkModeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const newTheme = html.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('art-theme', newTheme);
+      feather.replace();
+    });
+
+    const rtlToggle = document.getElementById('rtlToggle');
+    const rtlLabel = document.getElementById('rtlLabel');
+    const savedDir = localStorage.getItem('art-dir') || 'ltr';
+    html.setAttribute('dir', savedDir);
+    rtlLabel.textContent = savedDir.toUpperCase();
+
+    rtlToggle.addEventListener('click', () => {
+      const currentDir = html.getAttribute('dir');
+      const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+      html.setAttribute('dir', newDir);
+      rtlLabel.textContent = newDir.toUpperCase();
+      localStorage.setItem('art-dir', newDir);
+    });
+
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+      } else {
+        input.type = 'password';
+      }
+    }
+
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // UPDATED: Removed confirm password validation check
+      window.location.href = 'user-dashboard.html';
+    });
+  </script>
+</body>
+</html>
